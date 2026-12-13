@@ -94,15 +94,25 @@ async function seedProducts() {
   console.log('Sample products added to the database.');
 }
 
-mongoose.connect(MONGODB_URI)
-  .then(async () => {
-    console.log('MongoDB connected');
-    await seedProducts();
-    configureApp();
-    app.listen(PORT, () => console.log(`LAVEN running at http://localhost:${PORT}`));
-  })
-  .catch((error) => {
+async function startServer() {
+  await mongoose.connect(MONGODB_URI);
+  await seedProducts();
+  configureApp();
+  return app.listen(PORT, () => console.log(`LAVEN running at http://localhost:${PORT}`));
+}
+
+async function initialize() {
+  await mongoose.connect(MONGODB_URI);
+  await seedProducts();
+  configureApp();
+  return app;
+}
+
+if (require.main === module) {
+  startServer().catch((error) => {
     console.error('Could not connect to MongoDB:', error.message);
-    console.error('Check MONGODB_URI in your .env file and make sure MongoDB is running.');
     process.exit(1);
   });
+}
+
+module.exports = { app, initialize, startServer };
