@@ -1,0 +1,13 @@
+<div class="announcement">A LITTLE LUXURY, BEAUTIFULLY WRAPPED · FREE SHIPPING OVER EGP 1,500</div>
+<header class="site-header">
+  <a class="brand" href="/">LAVEN<span>.</span><small>SOAP & GIFTS</small></a>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
+  <nav class="main-nav" id="main-nav">
+    <a href="/">Home</a><a href="/shop">Shop</a><a href="/shop?category=Gift%20Sets">Gift Sets</a><a href="/orders/track">Track order</a>
+  </nav>
+  <div class="header-actions">
+    <% if (isAuthenticated) { %><a href="/orders">My orders</a><% } else { %><a href="/auth/login">Sign in</a><% } %>
+    <a class="bag-link" href="/cart">Bag <span><%= cartCount %></span></a>
+  </div>
+</header>
+<% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.message %></div><% } %>
